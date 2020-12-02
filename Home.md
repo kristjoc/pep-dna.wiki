@@ -1,1 +1,1 @@
-Welcome to the pep-dna wiki!
+PEP-DNA is a Performance Enhancing Proxy designed specifically for Deploying new Network Architectures. It is implemented as a Linux kernel module and aims to achieve high throughput with low latency. PEP-DNA can be installed in an end host, a network provider’s edge router or a border router between two different domains. Currectly, it can interconnect a TCP connection with (i) another TCP connection, and (ii) the Recursive InterNetwork Architecture (For more information about RINA visit http://pouzinsociety.org).
