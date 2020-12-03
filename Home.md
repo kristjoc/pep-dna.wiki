@@ -8,7 +8,7 @@ PEP-DNA is a Performance Enhancing Proxy designed specifically for Deploying new
 \
 All the scripts for automated testing, analysis and plotting of the generated data are located at https://github.com/kr1stj0n/pep-dna/tree/main/pepdnapps/scripts/
 \
-In this Wiki we provide further information on how to step-by-step set up networks with different topologies where PEP-DNA is used.
+In this Wiki we provide further information on how to set up step-by-step networks with different topologies where PEP-DNA is used.
 
 <br>
 
