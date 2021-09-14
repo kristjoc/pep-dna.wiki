@@ -1,27 +1,33 @@
 ## Introduction
 
-In this last Tutorial we explain how to use PEP-DNA to enable the inter-domain communications between two TCP applications over a RINA network. A minimal topology with 4 nodes is used in this tutorial.
+In this last Tutorial we explain how to use PEP-DNA to enable the inter-domain communications between
+two TCP applications over a RINA network. A minimal topology with 4 nodes is used in this tutorial.
 \
-Here we assume that IRATI stack provided with this repository and PEP-DNA have been already installed as explained in <a href="https://github.com/kr1stj0n/pep-dna#build-instructions">Build instructions</a>. For this scenario, both PEP-DNA deployed on the Client_Gateway and Server_Gateway MUST have been built and installed with ```--with-rina``` flag.
+Here we assume that IRATI stack provided with this repository and PEP-DNA have been already installed
+as explained in <a href="https://github.com/kr1stj0n/pep-dna#build-instructions">Build instructions</a>.
+For this scenario, both PEP-DNA deployed on the Client_Gateway and Server_Gateway MUST have been built
+and installed with `--with-rina` flag.
 
 
 ## 4 nodes
 
 Topology:    Client(eth0)-----(eth1)Client_GW(eth2)-----(eth3)Server_GW()-----(eth4)Server
 \
-In this scenario, two PEPs-DNA will be used, one PEP in TCP-RINA mode at the Client_Gateway and the other PEP in RINA-TCP mode at the Server_Gateway. 
-First, load RINA modules at the Client_Gateway and Server_Gateway. ipcmanager.conf can be found at https://github.com/kr1stj0n/pep-dna/tree/main/configs
-Copy the config files to /etc/ipcmanager.conf (Use client.ipcmanager.conf for the Client_Gateway and server.ipcmanager.conf for the Server_Gateway)
-First, load RINA modules at the server host. ```ipcmanager.conf``` can be found at https://github.com/kr1stj0n/pep-dna/tree/main/configs
+In this scenario, two PEPs-DNA will be used, one PEP in TCP-RINA mode at the Client_Gateway and the
+other PEP in RINA-TCP mode at the Server_Gateway.
+First, load RINA modules at the Client_Gateway and Server_Gateway. `ipcmanager.conf` can be found at
+https://github.com/kr1stj0n/pep-dna/tree/main/pepdna/configs
+Copy the config files to `/etc/ipcmanager.conf` (Use `client.ipcmanager.conf` for the Client_Gateway
+and `server.ipcmanager.conf` for the Server_Gateway)
 \
 
-  ```sh
+  ```bash
   # iptable configurations at the Server_Gateway
   sudo iptables -t mangle -N DIVERT
   sudo iptables -t mangle -A PREROUTING -p tcp  -m socket -j DIVERT
   sudo iptables -t mangle -A DIVERT -j MARK --set-mark 1
   sudo iptables -t mangle -A DIVERT -j ACCEPT
-  
+
   sudo ip rule add fwmark 1 lookup 100
   sudo ip route add local 0.0.0.0/0 dev lo table 100
 
@@ -29,7 +35,7 @@ First, load RINA modules at the server host. ```ipcmanager.conf``` can be found 
   sudo sysctl -w net.ipv4.conf.all.forwarding=1
   sudo sysctl -w net.ipv4.ip_nonlocal_bind=1
   sudo sysctl -w net.ipv4.conf.enp0s9.rp_filter=0
-  
+
   # Load IRATI kernel modules
   sudo modprobe 8021q
   sudo modprobe rinarp
@@ -55,7 +61,7 @@ First, load RINA modules at the server host. ```ipcmanager.conf``` can be found 
 
 Apply the following commands at the Client_Gateway
 
-  ```sh
+  ```bash
   sudo modprobe 8021q
   sudo modprobe rinarp
 
@@ -94,3 +100,7 @@ Apply the following commands at the Client_Gateway
 
   sudo flow-allocator -r -d normal.DIF
 ```
+
+Once the configurations above are applied and PEP-DNA is loaded, run a TCP server application at the
+server host listening on port 8080 (remove the --dport at TPROXY iptable for any TCP port) and connect
+from the client using the IP and port of the server.
