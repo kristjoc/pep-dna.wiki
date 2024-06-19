@@ -40,7 +40,7 @@ Apply the following iptables configurations at the Router:
 
 
 Load PEP-DNA in mode 0 <TCP-TCP> (For this scenario, PEP-DNA MUST have been built and installed with
-`--with-localhost` flag.
+`--with-local-receiver` flag.
   ```bash
   sudo modprobe pepdna port=9999 pepdna_mode=0
   ```
@@ -52,7 +52,7 @@ Set sysctl variables to allow full transparency
   sudo sysctl -w net.ipv4.ip_forward=1
   sudo sysctl -w net.ipv4.ip_nonlocal_bind=1
   sudo sysctl -w net.ipv4.conf.all.forwarding=1
-  sudo sysctl -w net.ipv4.conf.eth1.rp_filter=0
+  sudo sysctl -w net.ipv4.conf.lo.rp_filter=0
   ```
 
 Once the configurations above are applied and PEP-DNA is loaded, run a TCP server application at the
@@ -96,7 +96,7 @@ Apply the following iptables configurations at the Router:
   ```
 
 Load PEP-DNA in mode 0 <TCP-TCP> (For this scenario, PEP-DNA MUST have NOT been built with
-`--with-localhost` flag.
+`--with-local-sender` nor `--with-local-receiver` flags.
   ```bash
   sudo modprobe pepdna port=9999 mode=0
   ```
@@ -108,7 +108,7 @@ Set sysctl variables to allow full transparency
   sudo sysctl -w net.ipv4.ip_forward=1
   sudo sysctl -w net.ipv4.ip_nonlocal_bind=1
   sudo sysctl -w net.ipv4.conf.all.forwarding=1
-  sudo sysctl -w net.ipv4.conf.eth1.rp_filter=0
+  sudo sysctl -w net.ipv4.conf.eth2.rp_filter=0
   ```
 
 Add default routes at the client and server host so that they can reach each other.
